@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>میلاد بارزانی | Milad Barzani</title>
+    <!-- فۆنتی کوردی Vazirmatn و فۆنتی کۆد Share Tech Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- ئایکۆنەکانی سۆشیاڵ میدیا -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #020307;
+            --card-bg: rgba(8, 12, 22, 0.85);
+            --accent-1: #00e5ff;
+            --accent-2: #0284c7;
+            --accent-3: #38bdf8;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (pointer: fine) {
+            html, body, a, button, div, span, i, h1, h2, p, strong, footer, .link-btn, .close-modal, .copy-btn, .direct-action-btn, .sound-toggle-btn {
+                cursor: none !important;
+            }
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 18% 15%, rgba(15, 23, 42, 0.78), transparent 45%),
+                radial-gradient(circle at 82% 85%, rgba(2, 132, 199, 0.14), transparent 45%),
+                linear-gradient(rgba(148, 163, 184, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* تەڵخبوونی باکگڕاوند کاتێک بۆکسێک دەکرێتەوە */
+        body.modal-open .container,
+        body.modal-open #rainCanvas,
+        body.modal-open .sound-toggle-btn {
+            filter: blur(11px) brightness(0.45);
+            transform: scale(0.97);
+            transition: filter 0.45s ease, transform 0.45s ease;
+        }
+
+        .container, #rainCanvas, .sound-toggle-btn {
+            transition: filter 0.45s ease, transform 0.45s ease;
+        }
+
+        /* هێڵی Scanlineـی ترسناک */
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0) 0px,
+                rgba(255, 255, 255, 0) 2px,
+                rgba(0, 0, 0, 0.28) 3px,
+                rgba(0, 0, 0, 0.28) 4px
+            );
+            pointer-events: none;
+            z-index: 9990;
+            opacity: 0.6;
+        }
+
+        /* کانڤاسی بارانبارین */
+        #rainCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.7;
+        }
+
+        /* تیشکی هەورەبروسکە */
+        .lightning-flash {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 20%, rgba(241, 245, 249, 0.94), rgba(148, 163, 184, 0.48) 55%, rgba(2, 6, 23, 0.96) 100%);
+            pointer-events: none;
+            z-index: 9985;
+            opacity: 0;
+            transition: opacity 0.06s ease-out;
+        }
+
+        .lightning-flash.active {
+            opacity: 0.82;
+        }
+
+        /* پەیامە کاڵەکانی Mr. Robot لە کاتی Glitch */
+        .mr-robot-whisper {
+            position: fixed;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: clamp(0.85rem, 2vw, 1.15rem);
+            letter-spacing: 3px;
+            color: rgba(226, 232, 240, 0.24);
+            text-shadow: 0 0 12px rgba(148, 163, 184, 0.28), 2px 0 rgba(239, 68, 68, 0.25), -2px 0 rgba(0, 229, 255, 0.25);
+            pointer-events: none;
+            z-index: 9988;
+            opacity: 0;
+            user-select: none;
+            transition: opacity 0.25s ease;
+            direction: ltr;
+        }
+
+        .mr-robot-whisper.visible {
+            opacity: 1;
+            animation: whisperFlicker 0.16s infinite alternate;
+        }
+
+        @keyframes whisperFlicker {
+            0% { opacity: 0.14; transform: translateX(0px); }
+            100% { opacity: 0.36; transform: translateX(2px); }
+        }
+
+        /* ئێفێکتی Glitch توند */
+        .glitch-active {
+            animation: containerGlitch 0.18s steps(2, end) infinite !important;
+        }
+
+        @keyframes containerGlitch {
+            0% {
+                transform: translate(0, 0) skew(0deg);
+                filter: drop-shadow(4px 0 rgba(239, 68, 68, 0.65)) drop-shadow(-4px 0 rgba(0, 229, 255, 0.65));
+            }
+            33% {
+                transform: translate(-5px, 3px) skew(-2deg);
+                filter: drop-shadow(-5px 0 rgba(239, 68, 68, 0.75)) drop-shadow(5px 0 rgba(226, 232, 240, 0.75)) invert(0.08);
+            }
+            66% {
+                transform: translate(4px, -3px) skew(1.8deg);
+                filter: drop-shadow(4px 0 rgba(0, 229, 255, 0.7)) drop-shadow(-4px 0 rgba(239, 68, 68, 0.7));
+            }
+            100% {
+                transform: translate(-2px, 1px) skew(-0.5deg);
+            }
+        }
+
+        /* ئینترۆی تاریک و ترسناکی سەرەتا (بێ هیچ دوگمەیەک) */
+        .intro-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #060911 0%, #000000 100%);
+            z-index: 25000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 28px;
+            transition: opacity 0.85s ease, visibility 0.85s ease, filter 0.85s ease;
+        }
+
+        .intro-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            filter: blur(12px);
+            pointer-events: none;
+        }
+
+        .intro-quote-box {
+            max-width: 620px;
+            width: 100%;
+            text-align: center;
+            direction: ltr;
+        }
+
+        .intro-typewriter {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: clamp(1.15rem, 3.2vw, 1.75rem);
+            color: #e2e8f0;
+            line-height: 1.7;
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 18px rgba(226, 232, 240, 0.45), 2px 0 rgba(239, 68, 68, 0.45), -2px 0 rgba(0, 229, 255, 0.45);
+            animation: scaryTextJitter 0.25s infinite alternate;
+        }
+
+        .intro-caret {
+            display: inline-block;
+            width: 11px;
+            height: 1.2em;
+            background: #e2e8f0;
+            vertical-align: middle;
+            margin-left: 4px;
+            box-shadow: 0 0 12px #ffffff;
+            animation: caretBlink 0.55s infinite;
+        }
+
+        @keyframes caretBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        @keyframes scaryTextJitter {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(0.8px, -0.8px); }
+        }
+
+        /* دوگمەی کۆنترۆڵی دەنگ */
+        .sound-toggle-btn {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 15000;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            color: #e2e8f0;
+            padding: 8px 13px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 0 18px rgba(0, 0, 0, 0.6);
+        }
+
+        .sound-toggle-btn:hover {
+            border-color: #00e5ff;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.3);
+        }
+
+        /* هالەی ڕووناکیی خۆڵەمێشانی و مەیلەو ڕەش بە دەوری جاڵجاڵۆکەدا */
+        .spider-aura {
+            position: fixed;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle,
+                rgba(203, 213, 225, 0.36) 0%,
+                rgba(71, 85, 105, 0.26) 38%,
+                rgba(15, 23, 42, 0.14) 62%,
+                transparent 75%
+            );
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 19998;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+            filter: blur(2px);
+        }
+
+        /* خودی جاڵجاڵۆکەی Cursor */
+        .spider-cursor {
+            position: fixed;
+            width: 48px;
+            height: 48px;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 20005;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+            filter: drop-shadow(0 0 8px rgba(226, 232, 240, 0.78)) drop-shadow(0 0 18px rgba(30, 41, 59, 0.95));
+        }
+
+        .spider-cursor svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .leg-left {
+            transform-origin: 24px 24px;
+            animation: legWalkLeft 0.32s ease-in-out infinite alternate;
+        }
+
+        .leg-right {
+            transform-origin: 24px 24px;
+            animation: legWalkRight 0.32s ease-in-out infinite alternate;
+        }
+
+        @keyframes legWalkLeft {
+            0% { transform: rotate(-7deg); }
+            100% { transform: rotate(8deg); }
+        }
+
+        @keyframes legWalkRight {
+            0% { transform: rotate(7deg); }
+            100% { transform: rotate(-8deg); }
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            box-shadow: 0 0 10px #94a3b8, 0 0 18px #1e293b;
+            pointer-events: none;
+            z-index: 19999;
+            animation: fadeSparkle 0.8s forwards ease-out;
+        }
+
+        @keyframes fadeSparkle {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.95; }
+            100% { transform: scale(0) translate(var(--dx), var(--dy)); opacity: 0; }
+        }
+
+        /* تۆڕی جاڵجاڵۆکە و شکانی شاشە لە کاتی کلیکدا */
+        .web-shot-svg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20002;
+        }
+
+        .web-thread {
+            stroke: rgba(226, 232, 240, 0.85);
+            stroke-width: 1.8;
+            stroke-dasharray: 4 3;
+            filter: drop-shadow(0 0 6px rgba(203, 213, 225, 0.9));
+            animation: webFadeOut 1.4s forwards ease-out;
+        }
+
+        .screen-crack-group {
+            transform-origin: var(--cx) var(--cy);
+            animation: crackImpact 1.7s forwards ease-out;
+        }
+
+        @keyframes webFadeOut {
+            0% { opacity: 1; }
+            60% { opacity: 0.8; }
+            100% { opacity: 0; }
+        }
+
+        @keyframes crackImpact {
+            0% { transform: scale(0.2); opacity: 1; }
+            12% { transform: scale(1.05); opacity: 1; }
+            75% { transform: scale(1); opacity: 0.85; }
+            100% { transform: scale(1.03); opacity: 0; }
+        }
+
+        /* چوارچێوەی سەرەکی */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 470px;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 28px;
+            padding: 36px 24px;
+            text-align: center;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            box-shadow: 
+                0 0 35px rgba(0, 229, 255, 0.14),
+                0 20px 50px rgba(0, 0, 0, 0.85),
+                inset 0 0 22px rgba(0, 229, 255, 0.05);
+            animation: pulseCard 4.5s infinite alternate;
+        }
+
+        @keyframes pulseCard {
+            0% {
+                box-shadow: 0 0 28px rgba(0, 229, 255, 0.14), 0 20px 50px rgba(0, 0, 0, 0.85);
+                border-color: rgba(0, 229, 255, 0.28);
+            }
+            100% {
+                box-shadow: 0 0 42px rgba(0, 229, 255, 0.28), 0 20px 55px rgba(0, 0, 0, 0.9);
+                border-color: rgba(56, 189, 248, 0.5);
+            }
+        }
+
+        .profile-wrapper {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: profileFloat 3.5s ease-in-out infinite, profileGlowPulse 2.8s ease-in-out infinite alternate;
+        }
+
+        .profile-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #00e5ff, #0284c7, #38bdf8, transparent, #00e5ff);
+            animation: ringRotate 3.2s linear infinite;
+            z-index: 1;
+        }
+
+        .profile-wrapper::after {
+            content: "";
+            position: absolute;
+            inset: -10px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(0, 229, 255, 0.45);
+            animation: radarWave 2.6s ease-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes ringRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes radarWave {
+            0% { transform: scale(0.95); opacity: 0.85; box-shadow: 0 0 12px rgba(0, 229, 255, 0.5); }
+            100% { transform: scale(1.18); opacity: 0; box-shadow: 0 0 25px rgba(0, 229, 255, 0); }
+        }
+
+        @keyframes profileFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes profileGlowPulse {
+            0% { box-shadow: 0 0 22px rgba(0, 229, 255, 0.4), 0 0 40px rgba(2, 132, 199, 0.25); }
+            100% { box-shadow: 0 0 36px rgba(0, 229, 255, 0.8), 0 0 65px rgba(56, 189, 248, 0.45); }
+        }
+
+        .profile-img {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #060d1b;
+            border: 3px solid #060d1b;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(to left, #ffffff, #00e5ff, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 24px rgba(0, 229, 255, 0.3);
+        }
+
+        .bio {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .visitor-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 229, 255, 0.09);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            color: #e0f2fe;
+            margin-bottom: 22px;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.18);
+        }
+
+        .visitor-badge i {
+            color: #00e5ff;
+            animation: blinkEye 2s infinite;
+        }
+
+        @keyframes blinkEye {
+            0%, 100% { opacity: 1; text-shadow: 0 0 10px #00e5ff; }
+            50% { opacity: 0.45; }
+        }
+
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 14px 0 6px;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .section-divider::before,
+        .section-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.35), transparent);
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(11, 20, 38, 0.88);
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 13px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 229, 255, 0.22);
+            font-weight: 600;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+        }
+
+        .link-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.14), transparent);
+            transform: skewX(-25deg);
+            transition: 0.6s;
+        }
+
+        .link-btn:hover::before {
+            left: 140%;
+        }
+
+        .link-btn:hover, .link-btn:active {
+            transform: translateY(-3px) scale(1.01);
+            border-color: #00e5ff;
+            background: rgba(17, 31, 58, 0.96);
+            box-shadow: 0 0 22px rgba(0, 229, 255, 0.32), 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .platform-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .platform-info i {
+            font-size: 1.35rem;
+            width: 28px;
+            text-align: center;
+            filter: drop-shadow(0 0 8px currentColor);
+        }
+
+        .click-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.78rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 4px 10px;
+            border-radius: 10px;
+            color: #94a3b8;
+            transition: 0.3s;
+        }
+
+        .link-btn:hover .click-stat {
+            background: rgba(0, 229, 255, 0.15);
+            border-color: rgba(0, 229, 255, 0.45);
+            color: #ffffff;
+        }
+
+        .fa-phone-volume { color: #34d399; }
+        .fa-facebook { color: #1877F2; }
+        .fa-instagram { color: #E4405F; }
+        .fa-snapchat { color: #FFFC00; }
+        .fa-tiktok { color: #ff0050; }
+        .fa-whatsapp { color: #25D366; }
+        .fa-telegram { color: #26A5E4; }
+        .fa-viber { color: #7360F2; }
+        .fa-discord { color: #5865F2; }
+        .fa-bullhorn { color: #00e5ff; }
+
+        footer {
+            margin-top: 28px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+        }
+
+        /* پەنجەرەی درەوشاوە و ترسناک بۆ بۆکسەکان */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 4, 10, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 12000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .info-modal {
+            width: 100%;
+            max-width: 425px;
+            max-height: 88vh;
+            overflow: visible;
+            background: linear-gradient(145deg, rgba(7, 12, 24, 0.97), rgba(14, 24, 44, 0.93));
+            border: 1.5px solid var(--modal-accent, #00e5ff);
+            border-radius: 26px;
+            padding: 28px 22px;
+            text-align: center;
+            position: relative;
+            transform: scale(0.92);
+            box-shadow: 
+                0 0 40px color-mix(in srgb, var(--modal-accent, #00e5ff) 42%, transparent),
+                0 0 85px rgba(0, 0, 0, 0.95),
+                inset 0 0 24px color-mix(in srgb, var(--modal-accent, #00e5ff) 16%, transparent);
+        }
+
+        /* ئێفێکتی Glitch لە کاتی کرانەوەی بۆکس */
+        .modal-overlay.active .info-modal.modal-glitch-open {
+            animation: modalGlitchOpen 0.55s steps(2, end) forwards;
+        }
+
+        @keyframes modalGlitchOpen {
+            0% {
+                transform: scale(0.75) skewX(18deg) translate(-18px, 10px);
+                filter: drop-shadow(6px 0 #ef4444) drop-shadow(-6px 0 #00e5ff) brightness(1.8);
+                clip-path: inset(15% 0 35% 0);
+            }
+            25% {
+                transform: scale(1.06) skewX(-14deg) translate(14px, -8px);
+                filter: drop-shadow(-6px 0 #ef4444) drop-shadow(6px 0 #e2e8f0) invert(0.15);
+                clip-path: inset(40% 0 10% 0);
+            }
+            50% {
+                transform: scale(0.96) skewX(8deg) translate(-8px, 4px);
+                clip-path: inset(5% 0 15% 0);
+            }
+            75% {
+                transform: scale(1.02) skewX(-4deg) translate(4px, -2px);
+                clip-path: inset(0 0 0 0);
+            }
+            100% {
+                transform: scale(1) skewX(0deg) translate(0, 0);
+                filter: none;
+                clip-path: inset(0 0 0 0);
+            }
+        }
+
+        /* ئەنیمەیشنی شکانی شووشەیی و سەراوژێربوونی پیت و وشەکان لە کاتی داخستندا */
+        .info-modal.glass-shatter-exit {
+            animation: modalGlassCrack 0.95s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards !important;
+            border-color: rgba(226, 232, 240, 0.9) !important;
+            box-shadow: 0 0 50px rgba(226, 232, 240, 0.6), inset 0 0 35px rgba(255, 255, 255, 0.35) !important;
+        }
+
+        @keyframes modalGlassCrack {
+            0% {
+                transform: scale(1) rotate(0deg);
+                filter: contrast(1.4) brightness(1.4);
+                opacity: 1;
+            }
+            18% {
+                transform: scale(1.04) rotate(-2deg);
+                clip-path: polygon(0 0, 52% 0, 48% 48%, 100% 45%, 100% 100%, 45% 100%, 50% 52%, 0 55%);
+                opacity: 0.95;
+            }
+            45% {
+                transform: translateY(45px) rotate(8deg) scale(0.94);
+                clip-path: polygon(4% 6%, 48% 2%, 44% 46%, 96% 48%, 94% 96%, 46% 94%, 52% 54%, 2% 58%);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(260px) rotate(22deg) scale(0.75);
+                opacity: 0;
+                filter: blur(6px);
+            }
+        }
+
+        /* سەراوژێربوون و کەوتنەخوارەوەی هەر وشە و توخمێکی ناو بۆکسەکە وەک پارچە شووشە */
+        .shatter-word {
+            display: inline-block;
+            transition: transform 0.9s cubic-bezier(0.55, 0.085, 0.68, 0.53), opacity 0.85s ease;
+        }
+
+        .glass-shatter-exit .shatter-word {
+            transform: translate(var(--sx, 0px), var(--sy, 190px)) rotate(var(--sr, 180deg)) scaleY(-1) !important;
+            opacity: 0 !important;
+            text-shadow: 0 0 12px #ffffff, 3px 0 #ef4444, -3px 0 #00e5ff !important;
+        }
+
+        /* کاردانەوەی ترسناکی دەق و وشەکانی ناو بۆکس لەگەڵ کەشەکەدا */
+        .scary-dynamic-text {
+            animation: atmosphericTextPulse 3.2s infinite alternate;
+            text-shadow: 0 0 10px color-mix(in srgb, var(--modal-accent, #00e5ff) 45%, transparent), 1.5px 0 rgba(239, 68, 68, 0.35), -1.5px 0 rgba(0, 229, 255, 0.35);
+        }
+
+        @keyframes atmosphericTextPulse {
+            0% {
+                letter-spacing: 0.2px;
+                transform: skewX(0deg);
+            }
+            48% {
+                letter-spacing: 0.4px;
+                transform: skewX(0deg);
+            }
+            50% {
+                letter-spacing: 1.4px;
+                transform: skewX(-3deg);
+                text-shadow: 2px 0 rgba(239, 68, 68, 0.75), -2px 0 rgba(0, 229, 255, 0.75);
+            }
+            53% {
+                letter-spacing: 0.2px;
+                transform: skewX(2deg);
+            }
+            100% {
+                letter-spacing: 0.5px;
+                transform: skewX(0deg);
+            }
+        }
+
+        /* کاردانەوەی توندتری وشەکان لە کاتی هەورەبروسکەدا */
+        body.storm-strike .scary-dynamic-text {
+            color: #ffffff !important;
+            text-shadow: 0 0 22px #ffffff, 3px 0 #ef4444, -3px 0 #00e5ff !important;
+            transform: scale(1.03) skewX(-4deg);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.25s;
+            z-index: 5;
+        }
+
+        .close-modal:hover {
+            background: rgba(239, 68, 68, 0.35);
+            border-color: #ef4444;
+            transform: rotate(90deg);
+        }
+
+        .modal-icon-header {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.5px solid var(--modal-accent, #00e5ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--modal-accent, #00e5ff);
+            box-shadow: 0 0 25px color-mix(in srgb, var(--modal-accent, #00e5ff) 48%, transparent);
+        }
+
+        .info-modal h2 {
+            font-size: 1.24rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .info-modal p {
+            font-size: 0.92rem;
+            color: #cbd5e1;
+            line-height: 1.75;
+            margin-bottom: 18px;
+        }
+
+        .info-box {
+            background: rgba(5, 10, 22, 0.9);
+            border: 1px solid color-mix(in srgb, var(--modal-accent, #00e5ff) 38%, transparent);
+            border-radius: 14px;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 0 15px color-mix(in srgb, var(--modal-accent, #00e5ff) 12%, transparent);
+        }
+
+        .info-label {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            display: block;
+            text-align: right;
+        }
+
+        .info-value {
+            font-size: 1.04rem;
+            font-weight: 800;
+            color: #ffffff;
+            direction: ltr;
+            letter-spacing: 0.6px;
+        }
+
+        .copy-btn {
+            background: color-mix(in srgb, var(--modal-accent, #00e5ff) 18%, transparent);
+            border: 1px solid color-mix(in srgb, var(--modal-accent, #00e5ff) 50%, transparent);
+            color: #ffffff;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.25s;
+        }
+
+        .copy-btn:hover {
+            background: var(--modal-accent, #00e5ff);
+            color: #030712;
+            box-shadow: 0 0 15px color-mix(in srgb, var(--modal-accent, #00e5ff) 70%, transparent);
+        }
+
+        .direct-action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 8px;
+            padding: 12px;
+            border-radius: 14px;
+            background: linear-gradient(90deg, #0284c7, var(--modal-accent, #00e5ff));
+            color: #030712;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.92rem;
+            box-shadow: 0 0 20px color-mix(in srgb, var(--modal-accent, #00e5ff) 45%, transparent);
+            transition: 0.3s;
+        }
+
+        .direct-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px color-mix(in srgb, var(--modal-accent, #00e5ff) 75%, transparent);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ئینترۆی تاریک و ترسناک بە وتەی Mr. Robot (بێ دوگمە و خۆکارانە دەچێتە ناو ماڵپەڕ) -->
+    <div class="intro-overlay" id="introOverlay">
+        <div class="intro-quote-box">
+            <span class="intro-typewriter" id="introTypewriter"></span><span class="intro-caret"></span>
+        </div>
+    </div>
+
+    <!-- هێڵی Scanline و کانڤاسی باران و فلاشی هەورەبروسکە -->
+    <div class="scanlines"></div>
+    <canvas id="rainCanvas"></canvas>
+    <div class="lightning-flash" id="lightningFlash"></div>
+
+    <!-- پەیامە کاڵەکانی Mr. Robot لە کاتی Glitch -->
+    <div class="mr-robot-whisper" id="robotWhisper"></div>
+
+    <!-- دوگمەی کۆنترۆڵی دەنگ -->
+    <button class="sound-toggle-btn" id="soundToggleBtn" title="دەنگ">
+        <i class="fa-solid fa-volume-high" id="soundIcon"></i>
+        <span id="soundLabel">دەنگ</span>
+    </button>
+
+    <!-- یەک Cursorـی جاڵجاڵۆکەی درەوشاوە بە ڕووناکیی خۆڵەمێشانی و مەیلەو ڕەش -->
+    <div class="spider-aura" id="spiderAura"></div>
+    <div class="spider-cursor" id="spiderCursor" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g class="leg-left" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21 L11 12 L5 15" />
+                <path d="M19 23 L8 19 L3 24" />
+                <path d="M19 26 L8 29 L4 35" />
+                <path d="M20 28 L12 36 L8 43" />
+            </g>
+            <g class="leg-right" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M28 21 L37 12 L43 15" />
+                <path d="M29 23 L40 19 L45 24" />
+                <path d="M29 26 L40 29 L44 35" />
+                <path d="M28 28 L36 36 L40 43" />
+            </g>
+            <ellipse cx="24" cy="28" rx="6.5" ry="8.5" fill="#0f172a" stroke="#94a3b8" stroke-width="1.6" />
+            <circle cx="24" cy="18.5" r="4.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5" />
+            <circle cx="22.3" cy="17.2" r="1.2" fill="#f8fafc" />
+            <circle cx="25.7" cy="17.2" r="1.2" fill="#f8fafc" />
+        </svg>
+    </div>
+
+    <div class="container" id="mainContainer">
+        <div class="profile-wrapper">
+            <img src="profile.jpg" alt="Milad Barzani" class="profile-img" onerror="this.src='https://ui-avatars.com/api/?name=Milad+Barzani&background=0284c7&color=fff&size=200'">
+        </div>
+        
+        <h1>میلاد بارزانی</h1>
+        
+        <p class="bio">
+            لە ڕێگەی لینکەکانی خوارەوە دەتوانن پەیوەندیم پێوە بکەن.
+        </p>
+
+        <div class="visitor-badge">
+            <i class="fa-solid fa-eye"></i>
+            <span>سەردانیکەران: <strong id="page-views">...</strong></span>
+        </div>
+
+        <div class="links">
+            <div class="link-btn" data-platform="phone" onclick="openBoxModal('phone')">
+                <div class="platform-info">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <span>پەیوەندیی تەلەفۆن (Call)</span>
+                </div>
+                <span class="click-stat"><i class="fa-solid fa-arrow-pointer"></i> <span id="count-phone">0</span></span>
+            </div>
+
+            <a href="https://www.facebook.com/share/1G3kjgCUZB/" target="_blank" class="link-btn" data-platform="facebook">
+                <div class="platform-info">
+                    <i class="fa-brands fa-facebook"></i>
+                    <span>فەیسبووک (Facebook)</span>
+                </div>
+                <span class="click-stat"><i class="fa-solid fa-arrow-pointer"></i> <span id="count-facebook">0</span></span>
+            </a>
+
+            <a href="https://www.instagram.com/miladbarzani.krd?cnvx=MWptbnJhN2lxOTlrMw==" target="_blank" class="link-btn" data-platform="instagram">
+                <div class="platform-info">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>ئینستاگرام (Instagram)</span>
+                </div>
+                <span class="click-stat"><i class="fa-solid fa-arrow-pointer"></i> <span id="count-instagram">0</span></span>
+            </a>
+
+            <a href="https://www.snapchat.com/add/barzani.krd?share_id=8U-SaLeRD_c&locale=en-GB" target="_blank" class="link-btn" data-platform="snapchat">
+                <div class="platform-info">
+                    <i class="fa-brands fa-snapchat"></i>
+                    <span>سناپچات (Snapchat)</span>
+                </div>
+                <span class="click-stat"><i class="fa-solid fa-arrow-pointer"></i> <span id="count-snapchat">0</span></span>
+            </a>
+
+            <a href="https://www.tiktok.com/@miladbarzani.krd?_r=1&_t=ZS-9Byx54oXWsQ" target="_blank" class="link-btn" data-platform="tiktok">
+                <div class="platform-info">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <span>تیکتۆک (TikTok)</span>
+                </div>
+                <span class="click-stat"><i class="fa-solid fa-arrow-pointer"></i> <span id="count-tiktok">0</span></span>
+            </a>
+
+            <div class="link-btn" data-platform="whatsapp" onclick="openBoxModal('whatsapp')">
+                <div class="platform-info">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>واتسئەپ (WhatsApp)</span>
+                </div>
+                <span class="click-stat"><i class="fa-solid fa-arrow-pointer"></i> <span id="count-whatsapp">0</span></span>
+            </div>
+
+            <div class="link-btn" data-platform="telegram" onclick="openBoxModal('telegram')">
+                <div class="platform-info">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>تێلێگرام • ئەکاونتی شەخسی</span>
+                </div>
+                <span class="click-stat"><i class="fa-solid fa-arrow-pointer"></i> <span id="count-telegram">0</span></span>
+            </div>
+
+            <div class="link-btn" data-platform="viber" onclick="openBoxModal('viber')">
+                <div class="platform-info">
+                    <i class="fa-brands fa-viber"></i>
+                    <span>ڤایبەر (Viber)</span>
+                </div>
+                <span class="click-stat"><i class="fa-solid fa-arrow-pointer"></i> <span id="count-viber">0</span></span>
+            </div>
+
+            <div class="link-btn" data-platform="discord" onclick="openBoxModal('discord')">
+                <div class="platform-info">
+                    <i class="fa-brands fa-discord"></i>
+                    <span>دیسکۆرد (Discord)</span>
+                </div>
+                <span class="click-stat"><i class="fa-solid fa-arrow-pointer"></i> <span id="count-discord">0</span></span>
+            </div>
+
+            <div class="section-divider">کەناڵی فێرکاری</div>
+
+            <div class="link-btn" data-platform="channel" onclick="openBoxModal('channel')">
+                <div class="platform-info">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>کەناڵی تێلێگرام (Channel)</span>
+                </div>
+                <span class="click-stat"><i class="fa-solid fa-arrow-pointer"></i> <span id="count-channel">0</span></span>
+            </div>
+        </div>
+
+        <footer>
+            © 2026 Milad Barzani • هەموو مافەکان پارێزراون
+        </footer>
+    </div>
+
+    <div class="modal-overlay" id="infoModalOverlay">
+        <div class="info-modal" id="infoModalBox">
+            <button class="close-modal" id="closeInfoModal" aria-label="داخستن">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="modal-icon-header" id="modalIconHeader">
+                <i id="modalIcon" class="fa-brands fa-whatsapp"></i>
+            </div>
+            
+            <h2 id="modalTitle" class="scary-dynamic-text">ناونیشان</h2>
+            <p id="modalDesc" class="scary-dynamic-text">زانیاری پەیوەندیکردن</p>
+
+            <div id="modalFieldsContainer"></div>
+
+            <a href="#" target="_blank" id="modalDirectBtn" class="direct-action-btn scary-dynamic-text" style="display: none;"></a>
+        </div>
+    </div>
+
+    <script>
+        // ١. سیستەمی دەنگی باران، کەشە ترسناکەکە، هەورەبروسکە و شکانی شووشە
+        let audioCtx = null;
+        let masterGain = null;
+        let isSoundMuted = false;
+        let isAudioStarted = false;
+
+        function initWeatherAudio() {
+            if (isAudioStarted) {
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                return;
+            }
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = isSoundMuted ? 0 : 0.48;
+                masterGain.connect(audioCtx.destination);
+
+                // دەنگی بارانبارین
+                const bufferSize = audioCtx.sampleRate * 3;
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = Math.random() * 2 - 1;
+                }
+
+                const rainSource = audioCtx.createBufferSource();
+                rainSource.buffer = noiseBuffer;
+                rainSource.loop = true;
+
+                const bandpass = audioCtx.createBiquadFilter();
+                bandpass.type = 'bandpass';
+                bandpass.frequency.value = 1150;
+                bandpass.Q.value = 0.7;
+
+                const rainGain = audioCtx.createGain();
+                rainGain.gain.value = 0.34;
+
+                rainSource.connect(bandpass);
+                bandpass.connect(rainGain);
+                rainGain.connect(masterGain);
+                rainSource.start();
+
+                // دەنگی نزم و ترسناکی کەشی تاریک
+                const lowOsc = audioCtx.createOscillator();
+                lowOsc.type = 'sawtooth';
+                lowOsc.frequency.value = 44;
+
+                const lowFilter = audioCtx.createBiquadFilter();
+                lowFilter.type = 'lowpass';
+                lowFilter.frequency.value = 92;
+
+                const lowGain = audioCtx.createGain();
+                lowGain.gain.value = 0.15;
+
+                lowOsc.connect(lowFilter);
+                lowFilter.connect(lowGain);
+                lowGain.connect(masterGain);
+                lowOsc.start();
+
+                isAudioStarted = true;
+            } catch (e) {}
+        }
+
+        function playThunderSound() {
+            if (!isAudioStarted || isSoundMuted || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            const thunderLen = Math.floor(audioCtx.sampleRate * 1.8);
+            const thunderBuf = audioCtx.createBuffer(1, thunderLen, audioCtx.sampleRate);
+            const data = thunderBuf.getChannelData(0);
+            for (let i = 0; i < thunderLen; i++) {
+                const env = Math.pow(1 - i / thunderLen, 1.8);
+                data[i] = (Math.random() * 2 - 1) * env;
+            }
+
+            const src = audioCtx.createBufferSource();
+            src.buffer = thunderBuf;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(260, now);
+            filter.frequency.exponentialRampToValueAtTime(55, now + 1.7);
+
+            const tGain = audioCtx.createGain();
+            tGain.gain.setValueAtTime(0.85, now);
+            tGain.gain.exponentialRampToValueAtTime(0.01, now + 1.75);
+
+            src.connect(filter);
+            filter.connect(tGain);
+            tGain.connect(masterGain);
+            src.start(now);
+        }
+
+        function playGlitchBlip() {
+            if (!isAudioStarted || isSoundMuted || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(140 + Math.random() * 240, now);
+            osc.frequency.exponentialRampToValueAtTime(50, now + 0.08);
+            g.gain.setValueAtTime(0.08, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            osc.connect(g);
+            g.connect(masterGain);
+            osc.start(now);
+            osc.stop(now + 0.09);
+        }
+
+        // دەنگی شکانی شووشە و فڕێدانی تۆڕ
+        function playGlassCrackSound() {
+            if (!isAudioStarted || isSoundMuted || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            for (let k = 0; k < 4; k++) {
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = 'triangle';
+                const startT = now + k * 0.025;
+                osc.frequency.setValueAtTime(1800 + Math.random() * 2200, startT);
+                osc.frequency.exponentialRampToValueAtTime(320, startT + 0.12);
+                g.gain.setValueAtTime(0.12, startT);
+                g.gain.exponentialRampToValueAtTime(0.001, startT + 0.13);
+                osc.connect(g);
+                g.connect(masterGain);
+                osc.start(startT);
+                osc.stop(startT + 0.14);
+            }
+        }
+
+        // چالاککردنی دەنگ لە یەکەم جووڵە یان بەرکەوتنی بەکارهێنەر
+        ['click', 'touchstart', 'keydown'].forEach(evt => {
+            document.addEventListener(evt, () => {
+                initWeatherAudio();
+            }, { once: true, passive: true });
+        });
+
+        const soundToggleBtn = document.getElementById('soundToggleBtn');
+        const soundIcon = document.getElementById('soundIcon');
+        const soundLabel = document.getElementById('soundLabel');
+
+        soundToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!isAudioStarted) {
+                initWeatherAudio();
+                isSoundMuted = false;
+            } else {
+                isSoundMuted = !isSoundMuted;
+                if (masterGain && audioCtx) {
+                    masterGain.gain.setTargetAtTime(isSoundMuted ? 0 : 0.48, audioCtx.currentTime, 0.08);
+                }
+            }
+            soundIcon.className = isSoundMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+            soundLabel.textContent = isSoundMuted ? 'بێدەنگە' : 'دەنگ';
+        });
+
+        // ٢. ئینترۆی تاریک و ترسناکی Mr. Robot (بێ دوگمە و خۆکارانە دەچێتە ناو ماڵپەڕ)
+        const introOverlay = document.getElementById('introOverlay');
+        const introTypewriter = document.getElementById('introTypewriter');
+        const introQuote = "Hello friend. Hello friend? That’s lame. Maybe I should give you a name?";
+
+        function runScaryIntro() {
+            initWeatherAudio();
+            let idx = 0;
+
+            function typeNextChar() {
+                if (idx < introQuote.length) {
+                    introTypewriter.textContent += introQuote.charAt(idx);
+                    if (idx % 4 === 0) playGlitchBlip();
+                    idx++;
+                    const delay = introQuote.charAt(idx - 1) === '.' || introQuote.charAt(idx - 1) === '?' ? 230 : 42;
+                    setTimeout(typeNextChar, delay);
+                } else {
+                    // دوای تەواوبوونی وتەکە، هەورەبروسکەیەک لێدەدات و خۆکارانە دەچێتە ناو ماڵپەڕەکە
+                    setTimeout(() => {
+                        triggerLightning();
+                        introOverlay.classList.add('hidden');
+                    }, 950);
+                }
+            }
+
+            setTimeout(typeNextChar, 350);
+        }
+
+        runScaryIntro();
+
+        // ٣. بارانبارینی بەردەوام لەسەر Canvas
+        const rainCanvas = document.getElementById('rainCanvas');
+        const rainCtx = rainCanvas.getContext('2d');
+        let drops = [];
+
+        function resizeRainCanvas() {
+            rainCanvas.width = window.innerWidth;
+            rainCanvas.height = window.innerHeight;
+        }
+
+        function createRainDrops() {
+            drops = [];
+            const count = Math.min(180, Math.floor(window.innerWidth / 6));
+            for (let i = 0; i < count; i++) {
+                drops.push({
+                    x: Math.random() * rainCanvas.width,
+                    y: Math.random() * rainCanvas.height,
+                    len: 13 + Math.random() * 19,
+                    speed: 10 + Math.random() * 11,
+                    wind: -1.6 - Math.random() * 1.5,
+                    alpha: 0.2 + Math.random() * 0.35
+                });
+            }
+        }
+
+        function drawRain() {
+            rainCtx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
+            for (let d of drops) {
+                rainCtx.strokeStyle = `rgba(186, 230, 253, ${d.alpha})`;
+                rainCtx.lineWidth = 1.1;
+                rainCtx.beginPath();
+                rainCtx.moveTo(d.x, d.y);
+                rainCtx.lineTo(d.x + d.wind * 2.5, d.y + d.len);
+                rainCtx.stroke();
+
+                d.x += d.wind;
+                d.y += d.speed;
+
+                if (d.y > rainCanvas.height) {
+                    d.y = -20;
+                    d.x = Math.random() * rainCanvas.width;
+                }
+                if (d.x < 0) {
+                    d.x = rainCanvas.width;
+                }
+            }
+            requestAnimationFrame(drawRain);
+        }
+
+        resizeRainCanvas();
+        createRainDrops();
+        drawRain();
+
+        window.addEventListener('resize', () => {
+            resizeRainCanvas();
+            createRainDrops();
+        });
+
+        // ٤. هەورەبروسکەی کتوپڕ و کاردانەوەی وشەکان
+        const lightningFlash = document.getElementById('lightningFlash');
+
+        function triggerLightning() {
+            lightningFlash.classList.add('active');
+            document.body.classList.add('storm-strike');
+            playThunderSound();
+
+            setTimeout(() => {
+                lightningFlash.classList.remove('active');
+                document.body.classList.remove('storm-strike');
+            }, 120);
+
+            setTimeout(() => {
+                lightningFlash.classList.add('active');
+                document.body.classList.add('storm-strike');
+                setTimeout(() => {
+                    lightningFlash.classList.remove('active');
+                    document.body.classList.remove('storm-strike');
+                }, 150);
+            }, 230);
+        }
+
+        setInterval(() => {
+            if (Math.random() < 0.65) {
+                triggerLightning();
+            }
+        }, 7200);
+
+        // ٥. Glitchـی زوو زوو و دەرکەوتنی پەیامی کاڵی Mr. Robot
+        const mainContainer = document.getElementById('mainContainer');
+        const robotWhisper = document.getElementById('robotWhisper');
+
+        const robotMessages = [
+            'HELLO FRIEND.',
+            'fsociety00.dat',
+            'CONTROL IS AN ILLUSION',
+            'THE SIGNAL IS WATCHING',
+            '01001101 01010010',
+            'ARE YOU STILL THERE?',
+            'SYSTEM BREACH // 0x09'
+        ];
+
+        let hideWhisperTimer = null;
+
+        function triggerGlitchAndWhisper() {
+            mainContainer.classList.add('glitch-active');
+            playGlitchBlip();
+
+            setTimeout(() => {
+                mainContainer.classList.remove('glitch-active');
+            }, 340);
+
+            const msg = robotMessages[Math.floor(Math.random() * robotMessages.length)];
+            robotWhisper.textContent = msg;
+
+            const safeX = 24 + Math.random() * (window.innerWidth - 220);
+            const safeY = 55 + Math.random() * (window.innerHeight - 120);
+            robotWhisper.style.left = Math.max(16, safeX) + 'px';
+            robotWhisper.style.top = Math.max(45, safeY) + 'px';
+
+            robotWhisper.classList.add('visible');
+
+            clearTimeout(hideWhisperTimer);
+            hideWhisperTimer = setTimeout(() => {
+                robotWhisper.classList.remove('visible');
+            }, 2200);
+        }
+
+        setInterval(() => {
+            triggerGlitchAndWhisper();
+        }, 3800);
+
+        // ٦. یەک Cursorـی جاڵجاڵۆکە و فڕێدانی تۆڕ + شکانی شاشە لە کاتی کلیکدا
+        const spiderCursor = document.getElementById('spiderCursor');
+        const spiderAura = document.getElementById('spiderAura');
+        let lastSpiderX = window.innerWidth / 2;
+        let lastSpiderY = window.innerHeight / 2;
+        let lastSparkleTime = 0;
+        let touchFadeTimer = null;
+
+        function moveSpiderPointer(x, y, isTouch = false) {
+            lastSpiderX = x;
+            lastSpiderY = y;
+
+            spiderCursor.style.left = x + 'px';
+            spiderCursor.style.top = y + 'px';
+            spiderCursor.style.opacity = '1';
+
+            spiderAura.style.left = x + 'px';
+            spiderAura.style.top = y + 'px';
+            spiderAura.style.opacity = '1';
+
+            const now = Date.now();
+            if (now - lastSparkleTime > 38) {
+                lastSparkleTime = now;
+                createSparkle(x, y);
+            }
+
+            if (isTouch) {
+                clearTimeout(touchFadeTimer);
+                touchFadeTimer = setTimeout(() => {
+                    spiderCursor.style.opacity = '0';
+                    spiderAura.style.opacity = '0';
+                }, 500);
+            }
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            moveSpiderPointer(e.clientX, e.clientY, false);
+        });
+
+        document.addEventListener('mouseleave', () => {
+            spiderCursor.style.opacity = '0';
+            spiderAura.style.opacity = '0';
+        });
+
+        document.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            const prevX = lastSpiderX;
+            const prevY = lastSpiderY;
+            moveSpiderPointer(touch.clientX, touch.clientY, true);
+            shootWebAndCrackScreen(prevX, prevY, touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (e) => {
+            const touch = e.touches[0];
+            moveSpiderPointer(touch.clientX, touch.clientY, true);
+        }, { passive: true });
+
+        document.addEventListener('touchend', () => {
+            clearTimeout(touchFadeTimer);
+            touchFadeTimer = setTimeout(() => {
+                spiderCursor.style.opacity = '0';
+                spiderAura.style.opacity = '0';
+            }, 350);
+        });
+
+        // کلیککردن لە هەر شوێنێک: جاڵجاڵۆکەکە تۆڕ فڕێدەدات و شاشەکە لەوێ درز دەبات و دەشکێت
+        document.addEventListener('mousedown', (e) => {
+            const targetX = e.clientX;
+            const targetY = e.clientY;
+            // خاڵی دەستپێکی تۆڕەکە لە جاڵجاڵۆکەکەوە بەرەو شوێنی کلیکەکە
+            const originX = lastSpiderX - 18;
+            const originY = lastSpiderY - 18;
+            shootWebAndCrackScreen(originX, originY, targetX, targetY);
+        });
+
+        function shootWebAndCrackScreen(fromX, fromY, toX, toY) {
+            playGlassCrackSound();
+
+            const svgNS = "http://www.w3.org/2000/svg";
+            const svg = document.createElementNS(svgNS, "svg");
+            svg.setAttribute("class", "web-shot-svg");
+
+            // هێڵی تۆڕی جاڵجاڵۆکە لە جاڵجاڵۆکەکەوە بۆ شوێنی کلیکەکە
+            const line = document.createElementNS(svgNS, "line");
+            line.setAttribute("x1", fromX);
+            line.setAttribute("y1", fromY);
+            line.setAttribute("x2", toX);
+            line.setAttribute("y2", toY);
+            line.setAttribute("class", "web-thread");
+            svg.appendChild(line);
+
+            // گروپی درز و شکانی شووشەیی لە شوێنی کلیکەکە
+            const crackGroup = document.createElementNS(svgNS, "g");
+            crackGroup.setAttribute("class", "screen-crack-group");
+            crackGroup.style.setProperty("--cx", toX + "px");
+            crackGroup.style.setProperty("--cy", toY + "px");
+
+            // هێڵە شکاوەکانی دەوری خاڵی کلیکەکە
+            const angles = [15, 65, 115, 165, 215, 270, 325];
+            angles.forEach(deg => {
+                const rad = (deg * Math.PI) / 180;
+                const len1 = 22 + Math.random() * 18;
+                const len2 = 48 + Math.random() * 32;
+                const midAngle = rad + (Math.random() - 0.5) * 0.35;
+
+                const x1 = toX + Math.cos(rad) * len1;
+                const y1 = toY + Math.sin(rad) * len1;
+                const x2 = toX + Math.cos(midAngle) * len2;
+                const y2 = toY + Math.sin(midAngle) * len2;
+
+                const path = document.createElementNS(svgNS, "path");
+                path.setAttribute("d", `M ${toX} ${toY} L ${x1} ${y1} L ${x2} ${y2}`);
+                path.setAttribute("stroke", "rgba(241, 245, 249, 0.85)");
+                path.setAttribute("stroke-width", "1.4");
+                path.setAttribute("fill", "none");
+                path.style.filter = "drop-shadow(0 0 5px rgba(226, 232, 240, 0.9))";
+                crackGroup.appendChild(path);
+            });
+
+            // ئەڵقەی تۆڕ و شکانی بازنەیی لە ناوەڕاستدا
+            const innerRing = document.createElementNS(svgNS, "polygon");
+            let pts = [];
+            angles.forEach(deg => {
+                const rad = (deg * Math.PI) / 180;
+                const r = 18 + Math.random() * 8;
+                pts.push(`${toX + Math.cos(rad) * r},${toY + Math.sin(rad) * r}`);
+            });
+            innerRing.setAttribute("points", pts.join(" "));
+            innerRing.setAttribute("stroke", "rgba(203, 213, 225, 0.7)");
+            innerRing.setAttribute("stroke-width", "1.1");
+            innerRing.setAttribute("fill", "rgba(226, 232, 240, 0.08)");
+            crackGroup.appendChild(innerRing);
+
+            svg.appendChild(crackGroup);
+            document.body.appendChild(svg);
+
+            setTimeout(() => {
+                svg.remove();
+            }, 1750);
+        }
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            
+            const dx = (Math.random() - 0.5) * 42 + 'px';
+            const dy = (Math.random() - 0.5) * 42 + 'px';
+            sparkle.style.setProperty('--dx', dx);
+            sparkle.style.setProperty('--dy', dy);
+
+            const shades = ['#e2e8f0', '#94a3b8', '#475569', '#1e293b'];
+            const randomShade = shades[Math.floor(Math.random() * shades.length)];
+            sparkle.style.background = randomShade;
+            sparkle.style.boxShadow = `0 0 10px ${randomShade}, 0 0 18px rgba(15, 23, 42, 0.9)`;
+
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 800);
+        }
+
+        // ٧. داتای بۆکسە درەوشاوەکان + ئێفێکتی Glitch و شکانی شووشەیی و سەراوژێربوونی وشەکان
+        const boxesData = {
+            phone: {
+                title: 'پەیوەندیکردنی تەلەفۆنی (سیمکارت)',
+                desc: 'بۆ پەیوەندیکردن بە شێوەی تەلەفۆنی ئاسایی، دەتوانن ژمارەکە کۆپی بکەن یان کلیک لە دوگمەی پەیوەندی بکەن تا ڕاستەوخۆ بچێتە ناو بەرنامەی تەلەفۆن:',
+                icon: 'fa-solid fa-phone-volume',
+                accent: '#34d399',
+                fields: [
+                    { label: 'ژمارەی تەلەفۆن:', value: '07506855856' }
+                ],
+                directUrl: 'tel:+9647506855856',
+                directText: 'تەلەفۆنکردنی ڕاستەوخۆ'
+            },
+            whatsapp: {
+                title: 'پەیوەندیکردن لە ڕێگەی واتسئەپ',
+                desc: 'بۆ پەیوەندیکردن لە ڕێگەی واتسئەپەوە، دەتوانن ئەم ژمارە مۆبایلە یان یوزەرنەیمەی خوارەوە بەکاربهێنن:',
+                icon: 'fa-brands fa-whatsapp',
+                accent: '#25D366',
+                fields: [
+                    { label: 'ژمارەی واتسئەپ:', value: '07506855856' },
+                    { label: 'یوزەرنەیمی واتسئەپ:', value: 'miladbarzanikrd' }
+                ],
+                directUrl: 'https://wa.me/9647506855856',
+                directText: 'کردنەوەی چاتی واتسئەپ'
+            },
+            telegram: {
+                title: 'ئەکاونتی شەخسیی تێلێگرام',
+                desc: 'ئەم بەشە تایبەتە بە ئەکاونتی کەسیی خۆم لە تێلێگرام؛ لە ڕێگەی یوزەرنەیم یان ژمارەی مۆبایلەوە دەتوانن پەیوەندیم پێوە بکەن:',
+                icon: 'fa-brands fa-telegram',
+                accent: '#26A5E4',
+                fields: [
+                    { label: 'یوزەرنەیمی تێلێگرام:', value: '@miladbarzani_krd' },
+                    { label: 'ژمارەی تەلەفۆنی تێلێگرام:', value: '9647506855856' }
+                ],
+                directUrl: 'https://t.me/miladbarzani_krd',
+                directText: 'کردنەوەی ئەکاونتی شەخسی'
+            },
+            viber: {
+                title: 'پەیوەندیکردن لە ڕێگەی ڤایبەر',
+                desc: 'بۆ پەیوەندیکردن لە ڕێگەی ڤایبەرەوە، ئەم ژمارە مۆبایلە بەکاربهێنن:',
+                icon: 'fa-brands fa-viber',
+                accent: '#7360F2',
+                fields: [
+                    { label: 'ژمارەی ڤایبەر:', value: '07506855856' }
+                ],
+                directUrl: 'viber://chat?number=%2B9647506855856',
+                directText: 'کردنەوەی ڤایبەر'
+            },
+            discord: {
+                title: 'پەیوەندیکردن لە ڕێگەی دیسکۆرد',
+                desc: 'بۆ زیادکردن و پەیوەندیکردن لە دیسکۆرد، ئەم یوزەرنەیمەی خوارەوە کۆپی بکەن:',
+                icon: 'fa-brands fa-discord',
+                accent: '#5865F2',
+                fields: [
+                    { label: 'یوزەرنەیمی دیسکۆرد:', value: 'miladghazihussein' }
+                ],
+                directUrl: null
+            },
+            channel: {
+                title: 'کەناڵی تێلێگرام (MiladExpert)',
+                desc: 'کەناڵێکی تایبەت بە بڵاوکردنەوەی فێرکاری، ڕێنمایی تەکنیکی، زانیاری بەسوود و بابەتی جۆراوجۆر بۆ فێرخوازان و بەکارهێنەران.',
+                icon: 'fa-solid fa-bullhorn',
+                accent: '#00e5ff',
+                fields: [
+                    { label: 'یوزەرنەیمی کەناڵ:', value: '@MiladExpert' }
+                ],
+                directUrl: 'https://t.me/MiladExpert',
+                directText: 'چوونە ناو کەناڵی تێلێگرام'
+            }
+        };
+
+        const infoModalOverlay = document.getElementById('infoModalOverlay');
+        const infoModalBox = document.getElementById('infoModalBox');
+        const closeInfoModal = document.getElementById('closeInfoModal');
+        let isModalClosing = false;
+
+        // دابەشکردنی وشەکان تا لە کاتی شکانی شووشەدا هەر وشەیەک سەراوژێر ببێت و بکەوێتە خوارەوە
+        function wrapWordsForShatter(text) {
+            return text.split(' ').map(word => {
+                const sx = ((Math.random() - 0.5) * 160).toFixed(0) + 'px';
+                const sy = (140 + Math.random() * 140).toFixed(0) + 'px';
+                const sr = ((Math.random() > 0.5 ? 1 : -1) * (150 + Math.random() * 60)).toFixed(0) + 'deg';
+                return `<span class="shatter-word" style="--sx:${sx};--sy:${sy};--sr:${sr};">${word}</span>`;
+            }).join(' ');
+        }
+
+        function openBoxModal(platformKey) {
+            const data = boxesData[platformKey];
+            if (!data) return;
+
+            isModalClosing = false;
+            infoModalBox.classList.remove('glass-shatter-exit');
+            infoModalBox.classList.remove('modal-glitch-open');
+
+            // لێدانی Glitch لە پەڕەکە پێش کرانەوەی بۆکسەکە
+            mainContainer.classList.add('glitch-active');
+            playGlitchBlip();
+
+            setTimeout(() => {
+                mainContainer.classList.remove('glitch-active');
+
+                infoModalBox.style.setProperty('--modal-accent', data.accent);
+                document.getElementById('modalIcon').className = data.icon;
+                document.getElementById('modalTitle').innerHTML = wrapWordsForShatter(data.title);
+                document.getElementById('modalDesc').innerHTML = wrapWordsForShatter(data.desc);
+
+                const fieldsContainer = document.getElementById('modalFieldsContainer');
+                fieldsContainer.innerHTML = '';
+
+                data.fields.forEach(f => {
+                    const boxDiv = document.createElement('div');
+                    boxDiv.className = 'info-box';
+                    boxDiv.innerHTML = `
+                        <div>
+                            <span class="info-label scary-dynamic-text">${wrapWordsForShatter(f.label)}</span>
+                            <span class="info-value scary-dynamic-text">${wrapWordsForShatter(f.value)}</span>
+                        </div>
+                        <button class="copy-btn shatter-word" style="--sx:40px;--sy:180px;--sr:180deg;" onclick="copyText('${f.value}', this)">
+                            <i class="fa-regular fa-copy"></i> کۆپی
+                        </button>
+                    `;
+                    fieldsContainer.appendChild(boxDiv);
+                });
+
+                const directBtn = document.getElementById('modalDirectBtn');
+                if (data.directUrl) {
+                    directBtn.href = data.directUrl;
+                    directBtn.innerHTML = `<i class="${data.icon}"></i> ${wrapWordsForShatter(data.directText)}`;
+                    directBtn.style.display = 'inline-flex';
+                } else {
+                    directBtn.style.display = 'none';
+                }
+
+                // تەڵخکردنی باکگڕاوند و کرانەوەی بۆکسەکە بە ئێفێکتی Glitch
+                document.body.classList.add('modal-open');
+                infoModalOverlay.classList.add('active');
+                void infoModalBox.offsetWidth;
+                infoModalBox.classList.add('modal-glitch-open');
+                playGlitchBlip();
+            }, 190);
+        }
+
+        function closeBoxModalWithShatter() {
+            if (isModalClosing) return;
+            isModalClosing = true;
+
+            playGlassCrackSound();
+            infoModalBox.classList.remove('modal-glitch-open');
+            infoModalBox.classList.add('glass-shatter-exit');
+
+            setTimeout(() => {
+                infoModalOverlay.classList.remove('active');
+                document.body.classList.remove('modal-open');
+                infoModalBox.classList.remove('glass-shatter-exit');
+                isModalClosing = false;
+            }, 920);
+        }
+
+        closeInfoModal.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeBoxModalWithShatter();
+        });
+
+        infoModalOverlay.addEventListener('click', (e) => {
+            if (e.target === infoModalOverlay) {
+                closeBoxModalWithShatter();
+            }
+        });
+
+        function copyText(text, btnElement) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalHTML = btnElement.innerHTML;
+                btnElement.innerHTML = '<i class="fa-solid fa-check"></i> کۆپی کرا';
+                btnElement.style.background = '#22c55e';
+                btnElement.style.color = '#052e16';
+                setTimeout(() => {
+                    btnElement.innerHTML = originalHTML;
+                    btnElement.style.background = '';
+                    btnElement.style.color = '';
+                }, 1800);
+            });
+        }
+
+        // ٨. سیستەمی ژماردنی سەردانیکەران و کلیکەکان
+        const NAMESPACE = 'milad-barzani-bio-2026';
+        const platforms = ['phone', 'facebook', 'instagram', 'snapchat', 'tiktok', 'whatsapp', 'telegram', 'viber', 'discord', 'channel'];
+
+        async function updatePageViews() {
+            try {
+                const res = await fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/page-views/up`);
+                const data = await res.json();
+                document.getElementById('page-views').textContent = data.count.toLocaleString();
+            } catch (err) {
+                document.getElementById('page-views').textContent = '1';
+            }
+        }
+
+        async function loadClickCounts() {
+            for (const platform of platforms) {
+                try {
+                    const res = await fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/click-${platform}`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        document.getElementById(`count-${platform}`).textContent = data.count || 0;
+                    }
+                } catch (err) {}
+            }
+        }
+
+        document.querySelectorAll('.link-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const platform = btn.getAttribute('data-platform');
+                const countEl = document.getElementById(`count-${platform}`);
+                
+                const currentVal = parseInt(countEl.textContent) || 0;
+                countEl.textContent = currentVal + 1;
+
+                fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/click-${platform}/up`, {
+                    keepalive: true
+                }).catch(() => {});
+            });
+        });
+
+        updatePageViews();
+        loadClickCounts();
+    </script>
+</body>
+</html>
