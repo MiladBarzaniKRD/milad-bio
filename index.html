@@ -31,7 +31,7 @@
 
         /* شاردنەوەی cursorـی ئاسایی لەسەر کۆمپیوتەر/لاپتۆپ تا تەنها جاڵجاڵۆکەکە بمێنێت */
         @media (pointer: fine) {
-            html, body, a, button, div, span, i, h1, p, strong, footer, .link-btn, .close-modal, .copy-btn, .direct-action-btn {
+            html, body, a, button, div, span, i, h1, p, strong, footer, .link-btn, .close-modal, .copy-btn, .direct-action-btn, .share-btn {
                 cursor: none !important;
             }
         }
@@ -262,7 +262,37 @@
             color: var(--text-secondary);
             font-size: 0.95rem;
             line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        /* دوگمەی هاوبەشکردنی پەڕە */
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(11, 20, 38, 0.9);
+            color: var(--text-primary);
+            border: 1px solid rgba(0, 229, 255, 0.32);
+            border-radius: 999px;
+            padding: 8px 18px;
+            font-size: 0.84rem;
+            font-weight: 600;
             margin-bottom: 22px;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .share-btn i {
+            color: #00e5ff;
+            font-size: 0.95rem;
+        }
+
+        .share-btn:hover, .share-btn:active {
+            border-color: #00e5ff;
+            background: rgba(17, 31, 58, 0.98);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+            transform: translateY(-2px);
         }
 
         .section-divider {
@@ -578,6 +608,11 @@
             لە ڕێگەی لینکەکانی خوارەوە دەتوانن پەیوەندیم پێوە بکەن.
         </p>
 
+        <button type="button" class="share-btn" id="sharePageBtn" onclick="sharePage(this)">
+            <i class="fa-solid fa-share-nodes"></i>
+            <span>هاوبەشکردنی پەڕە</span>
+        </button>
+
         <div class="links">
             <!-- 1- Phone Call -->
             <div class="link-btn" onclick="openBoxModal('phone')">
@@ -796,6 +831,27 @@
 
             document.body.appendChild(sparkle);
             setTimeout(() => sparkle.remove(), 800);
+        }
+
+        // هاوبەشکردنی پەڕە یان کۆپیکردنی لینک
+        function sharePage(btnElement) {
+            const shareUrl = window.location.href;
+            const shareTitle = document.title;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: shareTitle,
+                    url: shareUrl
+                }).catch(() => {});
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    const originalHTML = btnElement.innerHTML;
+                    btnElement.innerHTML = '<i class="fa-solid fa-check"></i><span>لینک کۆپی کرا</span>';
+                    setTimeout(() => {
+                        btnElement.innerHTML = originalHTML;
+                    }, 1800);
+                });
+            }
         }
 
         // ٢. داتای بۆکسە درەوشاوەکان
