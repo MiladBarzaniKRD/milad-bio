@@ -342,15 +342,18 @@
             filter: drop-shadow(0 0 8px currentColor);
         }
 
+        /* ڕەنگی ئایکۆنەکان */
         .fa-phone-volume { color: #34d399; }
+        .fa-envelope { color: #EA4335; }
         .fa-facebook { color: #1877F2; }
         .fa-instagram { color: #E4405F; }
+        .fa-telegram { color: #26A5E4; }
+        .fa-whatsapp { color: #25D366; }
+        .fa-viber { color: #7360F2; }
         .fa-snapchat { color: #FFFC00; }
         .fa-tiktok { color: #ff0050; }
-        .fa-whatsapp { color: #25D366; }
-        .fa-telegram { color: #26A5E4; }
-        .fa-viber { color: #7360F2; }
         .fa-discord { color: #5865F2; }
+        .fa-github { color: #e2e8f0; }
         .fa-bullhorn { color: #00e5ff; }
 
         footer {
@@ -575,6 +578,7 @@
         </p>
 
         <div class="links">
+            <!-- 1- Phone Call -->
             <div class="link-btn" onclick="openBoxModal('phone')">
                 <div class="platform-info">
                     <i class="fa-solid fa-phone-volume"></i>
@@ -582,6 +586,15 @@
                 </div>
             </div>
 
+            <!-- 2- Gmail (ڕاستەوخۆ ناردنی ئیمەیڵ) -->
+            <a href="mailto:miladbarzanikrd@gmail.com" class="link-btn">
+                <div class="platform-info">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>جیمەیڵ (Gmail)</span>
+                </div>
+            </a>
+
+            <!-- 3- Facebook -->
             <a href="https://www.facebook.com/share/1G3kjgCUZB/" target="_blank" class="link-btn">
                 <div class="platform-info">
                     <i class="fa-brands fa-facebook"></i>
@@ -589,6 +602,7 @@
                 </div>
             </a>
 
+            <!-- 4- Instagram -->
             <a href="https://www.instagram.com/miladbarzani.krd?cnvx=MWptbnJhN2lxOTlrMw==" target="_blank" class="link-btn">
                 <div class="platform-info">
                     <i class="fa-brands fa-instagram"></i>
@@ -596,27 +610,7 @@
                 </div>
             </a>
 
-            <a href="https://www.snapchat.com/add/barzani.krd?share_id=8U-SaLeRD_c&locale=en-GB" target="_blank" class="link-btn">
-                <div class="platform-info">
-                    <i class="fa-brands fa-snapchat"></i>
-                    <span>سناپچات (Snapchat)</span>
-                </div>
-            </a>
-
-            <a href="https://www.tiktok.com/@miladbarzani.krd?_r=1&_t=ZS-9Byx54oXWsQ" target="_blank" class="link-btn">
-                <div class="platform-info">
-                    <i class="fa-brands fa-tiktok"></i>
-                    <span>تیکتۆک (TikTok)</span>
-                </div>
-            </a>
-
-            <div class="link-btn" onclick="openBoxModal('whatsapp')">
-                <div class="platform-info">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span>واتسئەپ (WhatsApp)</span>
-                </div>
-            </div>
-
+            <!-- 5- Telegram -->
             <div class="link-btn" onclick="openBoxModal('telegram')">
                 <div class="platform-info">
                     <i class="fa-brands fa-telegram"></i>
@@ -624,6 +618,15 @@
                 </div>
             </div>
 
+            <!-- 6- WhatsApp -->
+            <div class="link-btn" onclick="openBoxModal('whatsapp')">
+                <div class="platform-info">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>واتسئەپ (WhatsApp)</span>
+                </div>
+            </div>
+
+            <!-- 7- Viber -->
             <div class="link-btn" onclick="openBoxModal('viber')">
                 <div class="platform-info">
                     <i class="fa-brands fa-viber"></i>
@@ -631,6 +634,23 @@
                 </div>
             </div>
 
+            <!-- 8- Snapchat -->
+            <a href="https://www.snapchat.com/add/barzani.krd?share_id=8U-SaLeRD_c&locale=en-GB" target="_blank" class="link-btn">
+                <div class="platform-info">
+                    <i class="fa-brands fa-snapchat"></i>
+                    <span>سناپچات (Snapchat)</span>
+                </div>
+            </a>
+
+            <!-- 9- TikTok -->
+            <a href="https://www.tiktok.com/@miladbarzani.krd?_r=1&_t=ZS-9Byx54oXWsQ" target="_blank" class="link-btn">
+                <div class="platform-info">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <span>تیکتۆک (TikTok)</span>
+                </div>
+            </a>
+
+            <!-- 10- Discord -->
             <div class="link-btn" onclick="openBoxModal('discord')">
                 <div class="platform-info">
                     <i class="fa-brands fa-discord"></i>
@@ -638,6 +658,15 @@
                 </div>
             </div>
 
+            <!-- 11- GitHub -->
+            <a href="https://github.com/MiladBarzaniKRD" target="_blank" class="link-btn">
+                <div class="platform-info">
+                    <i class="fa-brands fa-github"></i>
+                    <span>گیتهەب (GitHub)</span>
+                </div>
+            </a>
+
+            <!-- کەناڵی تێلێگرامی فێرکاری -->
             <div class="section-divider">کەناڵی فێرکاری</div>
 
             <div class="link-btn" onclick="openBoxModal('channel')">
